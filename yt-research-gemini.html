@@ -35,56 +35,55 @@ a{color:var(--accent);font-size:13px;text-decoration:none}
 .in{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:15px}#pdfarea{display:none}@media print{body{background:#fff!important}body>main{display:none!important}#pdfarea{display:block!important;color:#000;background:#fff;padding:8px;font-size:15px}#pdfarea h1{font-size:22px}#pdfarea h2{font-size:17px;margin-top:20px;color:#000}}.tabs{display:flex;gap:8px;margin:0 0 14px}.tab{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);font-size:15px;padding:10px}.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 textarea.in{width:100%;box-sizing:border-box;min-height:96px;font-family:inherit;line-height:1.5}
 details{margin-top:8px}summary{cursor:pointer;color:var(--accent);font-size:14px}
-</style><script src="https://accounts.google.com/gsi/client" async defer></script>
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.top h1{margin:0;font-size:20px}
+.ib{background:var(--card);color:var(--text);border:1px solid var(--line);padding:7px 11px;font-size:14px;font-weight:500}
+.ubub{margin-left:auto;max-width:85%;width:fit-content;background:var(--accent);color:#fff;padding:10px 14px;border-radius:18px 18px 4px 18px;margin-top:6px}
+.welcome{text-align:center;color:var(--muted);margin:60px 0 30px;font-size:17px}
+#composer{position:sticky;bottom:0;background:var(--bg);padding:10px 0 8px;margin-top:16px;z-index:5}
+#composer .row{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:5px 5px 5px 16px;align-items:center}
+#composer #topic{border:0;background:transparent;padding:8px 0;outline:none}
+#go{border-radius:50%;width:42px;height:42px;padding:0;flex:none;font-size:20px}
+#livetxt{white-space:pre-wrap;font-size:13px;max-height:190px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0 0;font-family:inherit}
+</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d92d20">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body><main>
-<h1>🎬 YT Research Bot <small style="color:var(--muted);font-weight:400">v0.8 Gemini</small></h1>
-<p class="sub">থিংকিং মোড আসল। কোনো সার্ভার লাগে না। টপিক → ১০টি রিসার্চ → টাইটেল → স্ক্রিপ্ট।</p>
-<div class="tabs"><button id="t-agent" class="tab">🤖 এজেন্ট</button><button id="t-res" class="tab">🎬 রিসার্চ</button></div>
-<div id="v-res"><div class="row"><input id="topic" placeholder="যেমন: AI দিয়ে টাকা আয়" autocomplete="off"><button id="go">রিসার্চ</button></div>
-<div class="chips">
-  <label class="chip"><input type="checkbox" id="web"> 🌐 ওয়েব সার্চ (Google)</label>
-  <label class="chip"><input type="checkbox" id="think"> 🧠 থিংকিং মোড</label>
-</div>
-<div class="card"><h2>⚙️ সেটিংস (একবারই লাগবে)</h2>
- <div class="row"><input class="in" id="key" type="password" placeholder="Gemini API key" autocomplete="off"><button class="ghost" id="saveK">সেভ</button></div>
- <div class="row" style="margin-top:8px"><input class="in" id="model" placeholder="মডেল"></div>
- <div style="color:var(--muted);font-size:13px;margin-top:6px">key শুধু এই ব্রাউজারে থাকে। ফাইলটা অন্য কাউকে দেবেন না।</div></div>
+<div class="top"><h1>🎬 YT Bot <small style="color:var(--muted);font-weight:400">v1.2</small></h1><div><button class="ib" id="newchat">✏️ নতুন চ্যাট</button> <button class="ib" id="gear">⚙️</button></div></div>
+
+<div class="tabs"><button id="t-res" class="tab">💬 চ্যাট</button><button id="t-hist" class="tab">🕘 হিস্ট্রি</button></div>
+<div id="v-res"><div class="welcome" id="welcome">👋 কোন টপিক নিয়ে ভিডিও বানাতে চান?<br><small>নিচে টপিক লিখে ↑ চাপুন</small></div><div class="ubub" id="ubub" style="display:none"></div>
+
+
 <div id="status"></div>
 <div class="card" id="game" style="display:none"><h2>🎮 কাজ চলছে… খেলুন! <span style="float:right"><span id="lives"></span> &nbsp;<span id="score">০</span></span></h2><div id="gmsg" style="text-align:center;font-size:14px;color:var(--muted)"></div><div class="grid" id="grid"></div></div>
 <div id="out"></div>
 <div class="card" id="titles" style="display:none"><h2>🏷️ একটি টাইটেল বাছুন</h2><div id="tlist"></div>
- <div class="row" style="margin-top:12px"><select id="dur"><option value="5">৫ মিনিট</option><option value="8" selected>৮ মিনিট</option><option value="10">১০ মিনিট</option><option value="15">১৫ মিনিট</option></select><button id="wr" style="flex:1">✍️ স্ক্রিপ্ট লিখুন</button></div></div>
+ <select id="sstyle" style="width:100%;margin-top:12px"><option value="talk">🎙️ বর্ণনা স্টাইল (ইনফো/টক)</option><option value="story">📖 গল্প স্টাইল (চরিত্র ও সংলাপসহ)</option></select>
+  <textarea class="in" id="sextra" placeholder="স্ক্রিপ্টের জন্য বিশেষ নির্দেশ (ঐচ্ছিক)। যেমন: ভূতের গল্প, মা ও ছেলে চরিত্র, শেষে ধাক্কা" style="margin-top:8px;min-height:70px"></textarea>
+<div class="row" style="margin-top:12px"><select id="dur"><option value="5">৫ মিনিট</option><option value="8" selected>৮ মিনিট</option><option value="10">১০ মিনিট</option><option value="15">১৫ মিনিট</option></select><button id="wr" style="flex:1">✍️ স্ক্রিপ্ট লিখুন</button></div></div>
 <div class="card" id="scard" style="display:none"><h2>📜 পুরো স্ক্রিপ্ট</h2><div id="script"></div><button class="ghost" id="copy" style="margin-top:12px">📋 স্ক্রিপ্ট কপি করুন</button></div>
 <div class="card" id="appr" style="display:none"><h2>✅ স্ক্রিপ্ট অ্যাপ্রুভ করবেন?</h2><div class="row"><button id="yes" style="flex:1">✅ অ্যাপ্রুভ</button><button class="ghost" id="redo" style="flex:1">✏️ আবার লিখুন</button></div><div style="color:var(--muted);font-size:13px;margin-top:6px">অ্যাপ্রুভ করলে ট্রেন্ডিং হ্যাশট্যাগ, SEO ডিসক্রিপশন ও ৫টি টাইটেল তৈরি হবে।</div></div>
 <div id="seo"></div>
 <div class="card" id="pdfq" style="display:none"><h2>📄 ফাইনাল PDF বানিয়ে দেব?</h2><div style="font-size:14px;margin-bottom:8px">পুরো স্ক্রিপ্ট + সব SEO একটি PDF-এ।</div><div class="row"><button id="pdfyes" style="flex:1">✅ হ্যাঁ, বানাও</button><button class="ghost" id="pdfno" style="flex:1">এখন না</button></div></div>
-<div class="hist-h"><h2>🕘 হিস্ট্রি</h2><button class="ghost" id="clearH">সব মুছুন</button></div>
-<div id="hist"></div></div>
-<div id="v-agent" style="display:none">
- <div class="card"><h2>🤖 এজেন্ট টিম</h2><div style="font-size:14px;color:var(--muted)">কাজের ক্রম: 📄 অ্যানালাইজার → 🏷️ SEO জেনারেটর → ✅ চেকার → 📤 পাবলিশার। সবার উপরে 👑 বস নজর রাখে, ভুল হলে ফেরত পাঠায়। আগে নিচে প্রতিটি এজেন্টের দায়িত্ব দেখে নিন বা বদলান। Gemini key দেওয়া থাকতে হবে (🎬 রিসার্চ ট্যাবের সেটিংসে)।</div></div>
- <div id="acards"></div>
- <div class="card"><h2>▶️ স্ক্রিপ্ট দিয়ে টিম চালু করুন</h2><textarea class="in" id="ascript" style="min-height:160px" placeholder="এখানে আপনার পুরো স্ক্রিপ্ট পেস্ট করুন"></textarea><button id="arun" style="width:100%;margin-top:8px">▶️ টিম চালু করুন</button><div id="astatus" style="color:var(--muted);font-size:14px;margin-top:8px"></div></div>
- <div id="alog"></div><div id="aout"></div>
- <div class="card" id="ytcard"><h2>📺 YouTube-এ আপলোড</h2>
-  <div id="ywarn" style="font-size:13px;color:var(--accent);margin-bottom:6px"></div>
-  <details><summary>🛠️ একবারের সেটআপ (ধাপে ধাপে)</summary><ol style="font-size:14px;padding-left:20px;line-height:1.7">
-   <li>এই অ্যাপ GitHub Pages-এ হোস্ট করুন (https ঠিকানা লাগবে)।</li>
-   <li>console.cloud.google.com → নতুন প্রজেক্ট বানান।</li>
-   <li>APIs &amp; Services → Library → "YouTube Data API v3" → Enable।</li>
-   <li>OAuth consent screen (Google Auth platform) → External → অ্যাপের নাম ও ইমেইল দিন। Audience-এ নিজের Gmail "Test user" হিসেবে যোগ করুন।</li>
-   <li>Clients → Create → Web application → Authorized JavaScript origins-এ লিখুন আপনার পেজের ঠিকানা, যেমন https://নাম.github.io</li>
-   <li>Client ID কপি করে নিচে বসিয়ে সেভ করুন।</li>
-   <li>প্রথমবার লগইনে "unverified" দেখালে Advanced → Go to app চাপুন।</li></ol></details>
-  <div class="row" style="margin-top:8px"><input class="in" id="ytcid" placeholder="Google OAuth Client ID" autocomplete="off"><button class="ghost" id="ytsave">সেভ</button></div>
-  <input type="file" id="yfile" accept="video/*" style="margin-top:10px;width:100%">
-  <input class="in" id="ytitle" placeholder="টাইটেল" style="width:100%;box-sizing:border-box;margin-top:8px">
-  <textarea class="in" id="ydesc" placeholder="ডিসক্রিপশন" style="margin-top:8px"></textarea>
-  <input class="in" id="ytags" placeholder="ট্যাগ (কমা দিয়ে আলাদা)" style="width:100%;box-sizing:border-box;margin-top:8px">
-  <div class="row" style="margin-top:8px;align-items:center"><select id="ypriv"><option value="private">🔒 প্রাইভেট (টেস্ট)</option><option value="unlisted">🔗 আনলিস্টেড</option><option value="public">🌍 পাবলিক</option></select><label class="chip"><input type="checkbox" id="ysyn"> AI-জেনারেটেড কনটেন্ট আছে</label></div>
-  <div class="row" style="margin-top:10px"><button id="yfill" class="ghost" style="flex:1">📋 রিসার্চের SEO থেকে ভরুন</button><button id="yup" style="flex:1">⬆️ আপলোড</button></div>
-  <progress id="ybar" value="0" max="100" style="width:100%;margin-top:10px"></progress>
-  <div id="ystatus" style="font-size:14px;margin-top:6px"></div></div>
+<div id="composer"><div class="chips" style="margin:0 0 8px">
+  <label class="chip"><input type="checkbox" id="web"> 🌐 ওয়েব সার্চ</label>
+  <label class="chip"><input type="checkbox" id="think"> 🧠 থিংকিং</label></div>
+ <div class="row"><input id="topic" placeholder="ভিডিওর টপিক লিখুন…" autocomplete="off"><button id="go">↑</button></div></div></div>
+<div id="v-hist" style="display:none">
+ <div class="hist-h" style="margin-top:0"><h2>🕘 আমার চ্যাট</h2><button class="ghost" id="clearH">সব মুছুন</button></div>
+ <button id="newchat2" style="width:100%;margin-top:10px">✏️ নতুন চ্যাট</button>
+ <div id="hist"></div>
+</div>
+<div id="v-set" style="display:none">
+ <div class="card"><h2>⚙️ সেটিংস (একবারই লাগবে)</h2>
+ <div class="row"><input class="in" id="key" type="password" placeholder="Gemini API key" autocomplete="off"><button class="ghost" id="saveK">সেভ</button></div>
+ <div class="row" style="margin-top:8px"><input class="in" id="model" placeholder="মডেল"></div>
+ <div style="color:var(--muted);font-size:13px;margin-top:6px">key শুধু এই ব্রাউজারে থাকে। ফাইলটা অন্য কাউকে দেবেন না।</div></div>
+ <div class="card"><h2>🧠 মেমরি (আপনার পছন্দ)</h2><div style="font-size:13px;color:var(--muted);margin-bottom:6px">অ্যাপ আপনার বাছা টাইটেল ও সময় মনে রাখে, আর নিচের লেখাটাও প্রতিটি কাজে জুড়ে দেয়। এটা মডেল ট্রেনিং না, শুধু মনে রাখা।</div>
+  <textarea class="in" id="memnotes" placeholder="যেমন: সহজ বাংলায় বলবে, ইংরেজি কম, টাইটেল ছোট রাখবে"></textarea>
+  <div id="memstat" style="font-size:13px;margin-top:6px"></div>
+  <button class="ghost" id="memreset" style="margin-top:8px">মেমরি মুছুন</button></div>
 </div>
 </main>
 <div id="pdfarea"></div>
@@ -108,26 +107,33 @@ function startGame(){
    if(v==="🐹"){gScore++;$("score").textContent=bn(gScore);b.textContent=""}
    else if(v==="💣"){b.textContent="💥";lives--;drawLives();if(lives<=0)gameOver()}};
   g.append(b)}
- clearInterval(gT);gT=setInterval(spawn,480);
+ clearInterval(gT);gT=setInterval(spawn,650);
 }
 function gameOver(){
  clearInterval(gT);$("gmsg").textContent="💥 গেম ওভার! নতুন করে শুরু হচ্ছে…";
  setTimeout(()=>{if($("game").style.display!=="none")startGame()},1200);
 }
 function stopGame(){clearInterval(gT);$("game").style.display="none"}
-function busy(b){["go","wr","yes","redo","pdfyes"].forEach(i=>{const e=$(i);if(e)e.disabled=b})}
+let RUNNING=false;function busy(b){RUNNING=b;["go","wr","yes","redo","pdfyes"].forEach(i=>{const e=$(i);if(e)e.disabled=b})}
 
 const KK="ytr_gemini_key",MK="ytr_gemini_model",DM="gemini-3.5-flash";
 function cfg(){try{return{key:localStorage.getItem(KK)||"",model:localStorage.getItem(MK)||DM}}catch(e){return{key:"",model:DM}}}
-async function ask(prompt,{web,max}){
+async function ask(prompt,{web,max,onText}){
   const {key,model}=cfg();
-  if(!key)throw new Error("আগে নিচের সেটিংসে Gemini API key বসিয়ে সেভ করুন");
-  const think=$("think").checked;
+  if(!key)throw new Error("আগে ⚙️ সেটিংসে Gemini API key বসিয়ে সেভ করুন");
+  const think=$("think").checked,mem=memText();
+  if(mem)prompt=mem+"\n\n"+prompt;
   async function call(tc){
     const body={contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:max+(think?8000:0),thinkingConfig:tc}};
     if(web)body.tools=[{google_search:{}}];
-    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
-    const j=await r.json().catch(()=>({}));return{r,j};
+    const base="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model);
+    const r=await fetch(base+(onText?":streamGenerateContent?alt=sse":":generateContent"),{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
+    if(!r.ok||!onText){const j=await r.json().catch(()=>({}));return{r,j}}
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf="",text="",gm=null;
+    const eat=ev=>{for(const ln of ev.split(/\r?\n/)){if(!ln.startsWith("data:"))continue;try{const c=(JSON.parse(ln.slice(5)).candidates||[])[0];if(c){for(const p of (c.content&&c.content.parts)||[])if(p.text&&!p.thought)text+=p.text;if(c.groundingMetadata)gm=c.groundingMetadata}}catch(e){}}onText(text)};
+    for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const parts=buf.split(/\r?\n\r?\n/);buf=parts.pop();parts.forEach(eat)}
+    if(buf.trim())eat(buf);
+    return{r,j:{candidates:[{content:{parts:[{text}]},groundingMetadata:gm}]}};
   }
   let {r,j}=await call({thinkingLevel:think?"HIGH":"MINIMAL"});
   if(!r.ok&&/thinking/i.test(JSON.stringify(j)))({r,j}=await call({thinkingBudget:think?8192:0}));
@@ -138,13 +144,22 @@ async function ask(prompt,{web,max}){
   const ch=(c.groundingMetadata&&c.groundingMetadata.groundingChunks)||[];
   return{text,sources:ch.filter(x=>x.web).map(x=>({title:x.web.title||x.web.uri,url:x.web.uri}))};
 }
+const MEMK="ytr_mem_v1";
+function loadMem(){try{return JSON.parse(localStorage.getItem(MEMK)||"{}")}catch(e){return{}}}
+function saveMem(m){try{localStorage.setItem(MEMK,JSON.stringify(m))}catch(e){}}
+function topDur(m){return Object.entries(m.dur||{}).sort((a,b)=>b[1]-a[1])[0]}
+function learn(title,dur){const m=loadMem();m.titles=[title,...(m.titles||[]).filter(t=>t!==title)].slice(0,8);m.dur=m.dur||{};m.dur[dur]=(m.dur[dur]||0)+1;saveMem(m);drawMem()}
+function memText(){const m=loadMem(),p=[];if((m.notes||"").trim())p.push("ইউজারের নিজের লেখা পছন্দ-অপছন্দ: "+m.notes.trim());if((m.titles||[]).length)p.push("ইউজার আগে যেসব টাইটেল বেছেছেন (এই ধাঁচ পছন্দ করেন): "+m.titles.slice(0,6).join(" | "));const d=topDur(m);if(d)p.push("সাধারণত "+d[0]+" মিনিটের ভিডিও বানান");return p.length?"[ইউজারের পছন্দ, উত্তরে মাথায় রাখো]\n"+p.join("\n"):""}
+function drawMem(){const m=loadMem(),d=topDur(m);$("memnotes").value=m.notes||"";$("memstat").textContent="শেখা: "+bn((m.titles||[]).length)+"টি পছন্দের টাইটেল"+(d?", প্রিয় সময়: "+bn(d[0])+" মিনিট":"");if(d&&[...$("dur").options].some(o=>o.value===d[0]))$("dur").value=d[0]}
+$("memnotes").addEventListener("input",()=>{const m=loadMem();m.notes=$("memnotes").value;saveMem(m)});
+$("memreset").onclick=()=>{saveMem({});drawMem()};
 $("saveK").onclick=()=>{try{const k=$("key").value.trim();if(k)localStorage.setItem(KK,k);localStorage.setItem(MK,$("model").value.trim()||DM);$("key").value="";$("key").placeholder="✅ key সেভ করা আছে";$("saveK").textContent="✅ সেভ হয়েছে"}catch(e){$("saveK").textContent="সেভ করা যায়নি"}setTimeout(()=>$("saveK").textContent="সেভ",1500)};
 $("model").value=cfg().model;if(cfg().key)$("key").placeholder="✅ key সেভ করা আছে";
 function parseJSON(t){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<0)throw new Error("রেজাল্ট পড়া যায়নি, আবার চেষ্টা করুন");return JSON.parse(t.slice(a,b+1))}
 
 async function research(){
   const topic=$("topic").value.trim();if(!topic)return;
-  const web=$("web").checked;busy(true);cur={id:Date.now(),topic,time:Date.now()};
+  const web=$("web").checked;busy(true);cur={id:Date.now(),topic,time:Date.now()};$("welcome").style.display="none";$("ubub").style.display="block";$("ubub").textContent=topic;$("topic").value="";
   $("out").innerHTML="";$("titles").style.display="none";$("scard").style.display="none";$("appr").style.display="none";$("pdfq").style.display="none";$("seo").innerHTML="";
   $("status").textContent=web?"🌐 ওয়েবে সার্চ করে ১০টি রিসার্চ করা হচ্ছে… (১-২ মিনিট লাগতে পারে)":"⏳ রিসার্চ চলছে…";startGame();
   try{
@@ -172,18 +187,23 @@ function renderTitles(){const l=$("tlist");l.innerHTML="";
 
 async function writeScript(){
   const r=document.querySelector('input[name=tt]:checked');if(!r||!cur||!cur.research)return;
-  cur.title=r.value;const m=+$("dur").value;busy(true);$("status").textContent="✍️ স্ক্রিপ্ট লেখা হচ্ছে…";startGame();
+  cur.title=r.value;const m=+$("dur").value;learn(cur.title,m);
+  const story=$("sstyle").value==="story",extra=$("sextra").value.trim();
+  const rules=`- শুধু যা মুখে বলা হবে তাই লিখবে। কোনো ব্র্যাকেট ( ) [ ], নির্দেশনা, সিন বর্ণনা, স্পিকার লেবেল, শিরোনাম, তারকাচিহ্ন বা মার্কডাউন নয়।
+- ইমোশন বোঝাবে শব্দচয়ন, বাক্যের ছন্দ এবং ! ? … চিহ্ন দিয়ে।
+- পজ বোঝাবে "…", কমা ও ড্যাশ দিয়ে বাক্যের ভেতরেই।
+- স্ক্রিপ্ট হবে বাল্ক স্টাইলে: লম্বা অনুচ্ছেদে ধারাবাহিক গদ্য। প্রতি বাক্যের পর নতুন লাইন করবে না, দু-এক লাইনের টুকরো টুকরো করেও লিখবে না। শুধু দৃশ্য বা মোড় বদলালে একটা ফাঁকা লাইন দিয়ে নতুন অনুচ্ছেদ।
+- স্বাভাবিক কথ্য ভাষা।
+`+(story?`- একদম শুরুতে ১০-১৫ সেকেন্ডের (প্রায় ৩০-৪০ শব্দ) একটা জোরালো হুক লাইন, তারপর পুরো গল্প।
+- গল্পে একাধিক চরিত্র থাকবে, নাম দিয়ে। চরিত্রের সংলাপ উদ্ধৃতিচিহ্নে (“…”) গদ্যের ভেতরেই লিখবে, যেমন: মা ফিসফিস করে বলল, “কে ওখানে?” সংলাপ আলাদা লাইনে "নাম: কথা" ফরম্যাটে লিখবে না।
+- মাঝখানে সাসপেন্স ও মোড়, শেষে লাইক-সাবস্ক্রাইবের আহ্বান।`:`- শুরুতে জোরালো হুক, মাঝে গল্প ও উদাহরণ, শেষে লাইক-সাবস্ক্রাইবের আহ্বান।
+- যা নিশ্চিত নয় তা বানিয়ে বলবে না।`)+(extra?`\n- ইউজারের বিশেষ নির্দেশ (অবশ্যই মানবে): ${extra}`:"");busy(true);$("status").textContent="✍️ স্ক্রিপ্ট লেখা হচ্ছে…";startGame();
   try{
     const o=await ask(`তুমি একজন পেশাদার ইউটিউব স্ক্রিপ্টরাইটার। ভিডিওর টাইটেল: "${cur.title}"
 টপিক: ${cur.topic}
 রিসার্চ: ${JSON.stringify(cur.research.findings)}
 প্রায় ${m} মিনিটের (আনুমানিক ${m*130} শব্দ) পূর্ণ স্ক্রিপ্ট বাংলায় লেখো। কঠোর নিয়ম:
-- শুধু যা মুখে বলা হবে তাই লিখবে। কোনো ব্র্যাকেট ( ) [ ], নির্দেশনা, সিন বর্ণনা, স্পিকার লেবেল, শিরোনাম, তারকাচিহ্ন বা মার্কডাউন নয়।
-- ইমোশন বোঝাবে শব্দচয়ন, বাক্যের ছন্দ এবং ! ? … চিহ্ন দিয়ে।
-- পজ বোঝাবে "…" ও নতুন লাইন; বড় পজের জন্য ফাঁকা লাইন।
-- স্বাভাবিক কথ্য ভাষা, যেন সামনে বসা বন্ধুকে বলছো।
-- শুরুতে জোরালো হুক, মাঝে গল্প ও উদাহরণ, শেষে লাইক-সাবস্ক্রাইবের আহ্বান।
-- যা নিশ্চিত নয় তা বানিয়ে বলবে না।
+${rules}
 শুধু স্ক্রিপ্ট দাও, আগে-পরে কিছু নয়।`,{web:false,max:12000});
     cur.script=o.text.replace(/\([^)]*\)|\[[^\]]*\]|（[^）]*）|[*#_`]/g,"").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
     cur.seo=null;cur.trending=null;cur.pdfDone=false;showScript();saveHist();$("status").textContent="✅ স্ক্রিপ্ট তৈরি। এবার অ্যাপ্রুভ করুন।";$("scard").scrollIntoView({behavior:"smooth"});
@@ -197,15 +217,31 @@ function showScript(){
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(cur.script);$("copy").textContent="✅ কপি হয়েছে"}catch(e){$("copy").textContent="কপি করা যায়নি"}setTimeout(()=>$("copy").textContent="📋 স্ক্রিপ্ট কপি করুন",1500)};
 
 const HK="ytr_gemini_history_v1";
-function loadHist(){try{return JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){return[]}}
+function loadHist(){try{return JSON.parse(localStorage.getItem(HK)||"[]").filter(h=>h.kind!=="team")}catch(e){return[]}}
 function storeHist(a){while(a.length){try{localStorage.setItem(HK,JSON.stringify(a));return}catch(e){a.pop()}}try{localStorage.removeItem(HK)}catch(e){}}
-function saveHist(){const a=loadHist().filter(h=>h.id!==cur.id);a.unshift(cur);storeHist(a);renderHist()}
-function renderHist(){const a=loadHist(),box=$("hist");box.innerHTML="";$("clearH").style.display=a.length?"":"none";
- if(!a.length){box.innerHTML='<div class="empty">এখনো কোনো রিসার্চ নেই।</div>';return}
- a.forEach(h=>{const row=document.createElement("div");row.className="hitem";const t=document.createElement("div");t.className="t";
-  const b=document.createElement("b");b.textContent=(h.script?"📜 ":"")+h.topic;const s=document.createElement("small");s.textContent=new Date(h.time).toLocaleString("bn-BD");t.append(b,s);
-  t.onclick=()=>{cur=h;$("topic").value=h.topic;if(h.research){renderResearch();renderTitles()}showScript();$("status").textContent="📂 সেভ করা রিসার্চ";window.scrollTo({top:0,behavior:"smooth"})};
-  const x=document.createElement("button");x.className="x";x.textContent="×";x.onclick=()=>{storeHist(loadHist().filter(i=>i.id!==h.id));renderHist()};row.append(t,x);box.append(row)})}
+function saveHist(item){item=item||cur;const a=loadHist().filter(h=>h.id!==item.id);a.unshift(item);storeHist(a);renderHist()}
+function openChat(h){
+ cur=h;tab("res");$("welcome").style.display="none";$("ubub").style.display="block";$("ubub").textContent=h.topic;
+ $("out").innerHTML="";$("titles").style.display="none";$("scard").style.display="none";$("appr").style.display="none";$("pdfq").style.display="none";$("seo").innerHTML="";
+ if(h.research){renderResearch();renderTitles()}showScript();$("status").textContent="📂 সেভ করা চ্যাট";window.scrollTo({top:0})}
+function newChat(stay){
+ if(RUNNING){$("status").textContent="⏳ কাজ শেষ হওয়া পর্যন্ত অপেক্ষা করুন";return}
+ cur=null;["out","seo"].forEach(i=>$(i).innerHTML="");["titles","scard","appr","pdfq"].forEach(i=>$(i).style.display="none");
+ $("status").textContent="";$("ubub").style.display="none";$("welcome").style.display="";$("topic").value="";if(!stay)tab("res")}
+function renderHist(){
+ const a=loadHist(),box=$("hist");box.innerHTML="";$("clearH").style.display=a.length?"":"none";
+ if(!a.length){box.innerHTML='<div class="empty">এখনো কোনো চ্যাট নেই।</div>';return}
+ a.forEach(h=>{
+  const row=document.createElement("div");row.className="hitem";
+  const t=document.createElement("div");t.className="t";
+  const b=document.createElement("b");b.textContent=(h.script?"📜 ":"💬 ")+(h.topic||"চ্যাট");
+  const s=document.createElement("small");s.textContent=new Date(h.time).toLocaleString("bn-BD");t.append(b,s);
+  t.onclick=()=>openChat(h);
+  const x=document.createElement("button");x.className="x";x.textContent="🗑️";x.title="চ্যাট মুছুন";
+  x.onclick=()=>{
+   if(x.dataset.sure){if(RUNNING&&cur&&cur.id===h.id)return;storeHist(loadHist().filter(i=>i.id!==h.id));if(cur&&cur.id===h.id)newChat(true);renderHist()}
+   else{x.dataset.sure=1;x.textContent="মুছবেন?";x.style.color="var(--accent)";setTimeout(()=>{if(x.isConnected){delete x.dataset.sure;x.textContent="🗑️";x.style.color=""}},3000)}};
+  row.append(t,x);box.append(row)})}
 $("clearH").onclick=()=>{const c=$("clearH");if(c.dataset.sure){try{localStorage.removeItem(HK)}catch(e){}delete c.dataset.sure;c.textContent="সব মুছুন";renderHist()}else{c.dataset.sure=1;c.textContent="নিশ্চিত? আবার চাপুন";setTimeout(()=>{delete c.dataset.sure;c.textContent="সব মুছুন"},3000)}};
 
 let CT=[];
@@ -258,165 +294,11 @@ function makePdf(){
 }
 $("yes").onclick=approve;$("redo").onclick=writeScript;$("pdfyes").onclick=makePdf;$("pdfno").onclick=()=>{$("pdfq").style.display="none"};
 
-/* ===== এজেন্ট টিম ===== */
-const AG=[
- {k:"analyzer",icon:"📄",name:"স্ক্রিপ্ট অ্যানালাইজার",hint:"💡 ছোট ও পরিষ্কার দায়িত্ব দিন: শুধু বোঝা ও বিশ্লেষণ। টাইটেল বা ট্যাগ এখানে লেখাবেন না।",web:false,canweb:false,duty:"স্ক্রিপ্ট মন দিয়ে পড়ে বিষয়, টার্গেট দর্শক, টোন, মূল কিওয়ার্ড, শক্তিশালী ও দুর্বল অংশ বের করো। সংক্ষিপ্ত বিশ্লেষণ রিপোর্ট দাও। নিজে কিছু বানিয়ে লিখবে না।"},
- {k:"seo",icon:"🏷️",name:"SEO জেনারেটর",hint:"💡 টাইটেল, হ্যাশট্যাগ, ডিসক্রিপশন বানানো। ওয়েব সার্চ অন রাখলে ট্রেন্ডিং ট্যাগ পাবেন।",web:true,canweb:true,duty:"বিশ্লেষণ দেখে ৫টি ক্লিকবেইট ধাঁচের কিন্তু স্ক্রিপ্টের সাথে সত্যিই মেলে এমন সার্চযোগ্য টাইটেল, ১০টি হ্যাশট্যাগ, ৫-৬টি গ্লোবাল ট্রেন্ডিং হ্যাশট্যাগ, SEO ডিসক্রিপশন ও ডিসক্রিপশন ট্যাগ বানাও। মিথ্যা প্রতিশ্রুতি দেবে না।"},
- {k:"checker",icon:"✅",name:"কোয়ালিটি চেকার",hint:"💡 শুধু যাচাই করবে, নিজে কিছু বানাবে না। ওয়েব সার্চ অন রাখুন, লোকে আসলে এসব সার্চ করে কিনা দেখবে।",web:true,canweb:true,duty:"টাইটেল, ট্যাগ, হ্যাশট্যাগ ও ডিসক্রিপশন স্ক্রিপ্টের সাথে মেলে কিনা, মিথ্যা প্রতিশ্রুতি বা ইউটিউব নীতির ঝুঁকি আছে কিনা, হ্যাশট্যাগ ১৫টির বেশি কিনা, আর লোকে এসব কিওয়ার্ড সার্চ করে কিনা (ওয়েবে যাচাই করে) দেখো। পাস বা ফেল দাও, সমস্যা ও সমাধান লিখো।"},
- {k:"publisher",icon:"📤",name:"পাবলিশার (YouTube ও Instagram)",hint:"💡 পাবলিশ-রেডি প্যাকেজ বানায়। নিচে আপনার চ্যানেল ও হ্যান্ডেল লিখুন। সরাসরি পোস্ট এখনো আপনি নিজে করবেন (নিচের নোট দেখুন)।",web:false,canweb:false,duty:"অনুমোদিত টাইটেল, ডিসক্রিপশন ও হ্যাশট্যাগ দিয়ে YouTube-এর (টাইটেল, ডিসক্রিপশন, ট্যাগ) এবং Instagram-এর (ছোট হুকসহ ক্যাপশন ২২০০ অক্ষরের মধ্যে, সর্বোচ্চ ৩০ হ্যাশট্যাগ) পাবলিশ-রেডি প্যাকেজ বানাও।"},
- {k:"boss",icon:"👑",name:"বস এজেন্ট",hint:"💡 কড়া কিন্তু ন্যায্য রাখুন। রিজেক্ট করলে নির্দিষ্ট করে বলবে কী ঠিক করতে হবে। বস সবসময় চালু থাকে।",web:false,canweb:false,duty:"প্রতিটি এজেন্টের কাজ যাচাই করে অ্যাপ্রুভ বা রিজেক্ট করো। ভুল থাকলে কে কী ভুল করেছে ও কীভাবে ঠিক করতে হবে নির্দিষ্টভাবে নির্দেশ দাও। মান ভালো হলে অ্যাপ্রুভ করো, অকারণে আটকাবে না।"}
-];
-const AKEY="ytr_agents_v1";let AGL=[];
-function loadAg(){let s={};try{s=JSON.parse(localStorage.getItem(AKEY)||"{}")}catch(e){}return AG.map(a=>({...a,...(s[a.k]||{})}))}
-function saveAg(l){const s={};l.forEach(a=>s[a.k]={duty:a.duty,on:a.on!==false,web:!!a.web,yt:a.yt||"",ig:a.ig||""});try{localStorage.setItem(AKEY,JSON.stringify(s))}catch(e){}}
-function renderAg(){
- AGL=loadAg();
- $("acards").innerHTML=AGL.map(a=>`<div class="card"><h2>${a.icon} ${esc(a.name)}${a.k!=="boss"?`<label class="chip" style="float:right;font-weight:400"><input type="checkbox" data-k="${a.k}" data-f="on" ${a.on!==false?"checked":""}> চালু</label>`:""}</h2><div style="font-size:13px;color:var(--muted);margin-bottom:6px">${esc(a.hint)}</div><textarea class="in" data-k="${a.k}" data-f="duty">${esc(a.duty)}</textarea>${a.canweb?`<label class="chip" style="margin-top:8px"><input type="checkbox" data-k="${a.k}" data-f="web" ${a.web?"checked":""}> 🌐 ওয়েব সার্চ ব্যবহার করবে</label>`:""}${a.k==="publisher"?`<div class="row" style="margin-top:8px"><input class="in" data-k="publisher" data-f="yt" placeholder="YouTube চ্যানেল" value="${esc(a.yt||"")}"><input class="in" data-k="publisher" data-f="ig" placeholder="Instagram @handle" value="${esc(a.ig||"")}"></div><div style="font-size:12px;color:var(--muted);margin-top:6px">⚠️ YouTube/Instagram-এ নিজে থেকে পোস্ট করতে ভিডিও ফাইল, লগইন-অনুমতি (OAuth) ও সার্ভার লাগে, যা এই ফাইলে সম্ভব না। তাই পাবলিশার সব রেডি করে দেয়, আপনি কপি করে পোস্ট করেন।</div>`:""}<button class="ghost" data-reset="${a.k}" style="margin-top:8px">ডিফল্টে ফেরান</button></div>`).join("");
-}
-function agIn(e){const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;const a=AGL.find(x=>x.k===k);a[t.dataset.f]=t.type==="checkbox"?t.checked:t.value;saveAg(AGL)}
-$("acards").addEventListener("input",agIn);$("acards").addEventListener("change",agIn);
-$("acards").addEventListener("click",e=>{const k=e.target.dataset&&e.target.dataset.reset;if(!k)return;const d=AG.find(x=>x.k===k),a=AGL.find(x=>x.k===k);a.duty=d.duty;a.on=true;a.web=d.web;saveAg(AGL);renderAg()});
-
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const arr=x=>Array.isArray(x)?x:[];
-let LOGS=[];
-function alog(icon,text){LOGS.push(icon+" "+text);const d=document.createElement("div");d.className="f";d.textContent=icon+" "+text;$("alog").append(d);d.scrollIntoView({block:"nearest"})}
-const A=k=>AGL.find(x=>x.k===k);
-async function callAgent(a,task,web){
- const prompt=`তুমি "${a.name}" এজেন্ট, একটি ইউটিউব কনটেন্ট টিমের সদস্য। তোমার দায়িত্ব: ${a.duty}\n\n${task}\n\nবাংলায় উত্তর দাও। আগে-পরে কিছু না লিখে শুধু নির্দিষ্ট JSON দাও।`;
- for(let t=0;t<3;t++){
-  try{return parseJSON((await ask(prompt,{web,max:4000})).text)}
-  catch(e){
-   const m=e.message||"";
-   if(/quota|429|exhaust|rate|overload|503|unavailable/i.test(m)&&t<2){alog("⏳","লিমিটের কারণে ২০ সেকেন্ড অপেক্ষা…");await sleep(20000);continue}
-   if(web&&!/key/i.test(m)){web=false;alog("⚠️","ওয়েব সার্চ হয়নি, ওয়েব ছাড়া চালাচ্ছি");continue}
-   throw e;
-  }
- }
-}
-async function boss(stage,summary,extra){
- const r=await callAgent(A("boss"),`এইমাত্র "${stage}" ধাপের কাজ শেষ হয়েছে। যাচাই করে সিদ্ধান্ত নাও।\nফলাফল:\n${summary}\nJSON: {"approved":true,"score":0,"comment":"১ লাইন","guidance":"অ্যাপ্রুভ না হলে কী ঠিক করতে হবে, নইলে খালি"${extra||""}}`,false);
- alog("👑",`${r.approved?"✅ অ্যাপ্রুভ":"❌ রিজেক্ট"} (${r.score!=null?bn(r.score):"-"}/১০০) — ${r.comment||""}`);
- return r;
-}
-let AC=[];
-function ab(t){AC.push(t);return `<button class="ghost" data-c="${AC.length-1}" style="margin-top:6px">📋 কপি</button>`}
-$("aout").addEventListener("click",async e=>{const b=e.target.closest("[data-c]");if(!b)return;try{await navigator.clipboard.writeText(AC[b.dataset.c]);b.textContent="✅ কপি হয়েছে"}catch(_){b.textContent="কপি করা যায়নি"}setTimeout(()=>b.textContent="📋 কপি",1500)});
-
-async function runTeam(){
- const script=$("ascript").value.trim();if(!script)return;
- $("alog").innerHTML="";$("aout").innerHTML="";LOGS=[];AC=[];
- $("arun").disabled=true;$("astatus").textContent="⏳ টিম কাজ করছে… (কয়েক মিনিট লাগতে পারে)";
- const S=script.slice(0,6000),today=new Date().toDateString();
- try{
-  let analysis={summary:S.slice(0,500)},g="";
-  if(A("analyzer").on!==false){
-   for(let t=0;;t++){
-    alog("📄",t?`আবার বিশ্লেষণ (চেষ্টা ${bn(t+1)})`:"স্ক্রিপ্ট বিশ্লেষণ চলছে…");
-    analysis=await callAgent(A("analyzer"),`স্ক্রিপ্ট:\n${S}\n${g?"\nবসের নির্দেশ (ঠিক করো):\n"+g:""}\nJSON: {"topic":"","audience":"","tone":"","keywords":[""],"strengths":[""],"weaknesses":[""],"summary":"৩-৪ বাক্য"}`,!!A("analyzer").web);
-    const r=await boss("স্ক্রিপ্ট বিশ্লেষণ",JSON.stringify(analysis));
-    if(r.approved)break;if(t>=2)throw new Error("বস ৩ বার রিজেক্ট করেছে: "+(r.guidance||""));g=r.guidance||"";
-   }
-  }
-  let seo,chk=null,g2="";
-  for(let t=0;;t++){
-   alog("🏷️",t?`SEO আবার তৈরি (চেষ্টা ${bn(t+1)})`:"টাইটেল, ট্যাগ ও হ্যাশট্যাগ তৈরি হচ্ছে…");
-   seo=await callAgent(A("seo"),`স্ক্রিপ্ট বিশ্লেষণ:\n${JSON.stringify(analysis)}\nস্ক্রিপ্টের শুরুর অংশ:\n${S.slice(0,2500)}\nআজকের তারিখ: ${today}\n${g2?"\nসংশোধনের নির্দেশ:\n"+g2:""}\nJSON: {"titles":[{"title":"","reason":""}],"hashtags":["১০টি, # সহ"],"trending":[{"tag":"#","why":""}],"description":"১৫০-২৫০ শব্দ","desc_tags":["১৫টি"]}\ntitles ঠিক ৫টি। trending ৫-৬টি, গত ১০ দিন থেকে ১ মাসের গ্লোবাল ট্রেন্ড থেকে (ওয়েব সার্চ না পারলে খালি রাখো)।`,!!A("seo").web);
-   if(A("checker").on!==false){
-    alog("✅","যাচাই চলছে…");
-    chk=await callAgent(A("checker"),`স্ক্রিপ্ট সারসংক্ষেপ: ${analysis.summary||""}\nস্ক্রিপ্টের শুরুর অংশ: ${S.slice(0,1500)}\nযাচাইয়ের জিনিস:\n${JSON.stringify(seo)}\nJSON: {"verdict":"pass বা fail","score":0,"issues":[""],"fixes":[""],"best_title_index":0}`,!!A("checker").web);
-    alog("✅",`চেকার: ${/pass/i.test(chk.verdict||"")?"পাস":"ফেল"} (${chk.score!=null?bn(chk.score):"-"}/১০০)`);
-   }
-   const r=await boss("টাইটেল/ট্যাগ ও যাচাই রিপোর্ট",JSON.stringify({seo,chk}));
-   if(r.approved)break;if(t>=2)throw new Error("বস ৩ বার রিজেক্ট করেছে: "+(r.guidance||""));
-   g2=(r.guidance||"")+"\n"+arr(chk&&chk.fixes).join("\n");
-  }
-  const bi=chk&&Number.isInteger(chk.best_title_index)?chk.best_title_index:0;
-  const best=(arr(seo.titles)[bi]||arr(seo.titles)[0]||{}).title||"";
-  let pub=null,fin=null,g3="";
-  const pa=A("publisher");
-  for(let t=0;;t++){
-   if(pa.on!==false){
-    alog("📤",t?`প্যাকেজ আবার তৈরি (চেষ্টা ${bn(t+1)})`:"YouTube ও Instagram প্যাকেজ তৈরি হচ্ছে…");
-    pub=await callAgent(pa,`চ্যানেল: YouTube ${pa.yt||"-"}, Instagram ${pa.ig||"-"}\nচূড়ান্ত টাইটেল: ${best}\nঅনুমোদিত SEO:\n${JSON.stringify(seo)}\n${g3?"\nবসের নির্দেশ:\n"+g3:""}\nJSON: {"youtube":{"title":"","description":"","tags":[""]},"instagram":{"caption":"হুকসহ, ২২০০ অক্ষরের মধ্যে","hashtags":["সর্বোচ্চ ৩০টি, # সহ"]}}`,!!pa.web);
-   }
-   fin=await boss("চূড়ান্ত প্যাকেজ ও পুরো টিমের কাজ",JSON.stringify({pub,log:LOGS.slice(-25)}),`,"team_report":[{"agent":"এজেন্টের নাম","status":"ভালো / ঠিক করতে হয়েছে / দুর্বল","note":"১ লাইন"}]`);
-   if(fin.approved||pa.on===false)break;if(t>=2)throw new Error("বস ৩ বার রিজেক্ট করেছে: "+(fin.guidance||""));g3=fin.guidance||"";
-  }
-  showTeam({analysis,seo,chk,pub,fin,best});
-  $("astatus").textContent="✅ টিম কাজ শেষ। নিচে ফলাফল দেখুন।";
- }catch(e){$("astatus").textContent="⚠️ "+e.message}
- finally{$("arun").disabled=false}
-}
-function showTeam({analysis,seo,chk,pub,fin,best}){
- const L=a=>arr(a).map(x=>`<li>${esc(typeof x==="string"?x:JSON.stringify(x))}</li>`).join("");
- let h=`<div class="card"><h2>👑 বসের চূড়ান্ত সিদ্ধান্ত: ${fin&&fin.approved?"✅ অ্যাপ্রুভ":"⚠️ অ্যাপ্রুভ হয়নি"}</h2>${esc((fin&&fin.comment)||"")}<div style="margin-top:8px">${arr(fin&&fin.team_report).map(r=>`<div class="f"><b>${esc(r.agent||"")}</b> — ${esc(r.status||"")}<br><small style="color:var(--muted)">${esc(r.note||"")}</small></div>`).join("")}</div></div>`;
- h+=`<div class="card"><h2>📄 স্ক্রিপ্ট বিশ্লেষণ</h2>${esc(analysis.summary||"")}<details><summary>বিস্তারিত</summary><b>দর্শক:</b> ${esc(analysis.audience||"")}<br><b>টোন:</b> ${esc(analysis.tone||"")}<br><b>শক্তিশালী:</b><ul>${L(analysis.strengths)}</ul><b>দুর্বল:</b><ul>${L(analysis.weaknesses)}</ul></details></div>`;
- h+=`<div class="card"><h2>🏷️ টাইটেল (৫টি)</h2>${arr(seo.titles).map(t=>`<div class="f"><b>${t.title===best?"⭐ ":""}${esc(t.title)}</b><br><small style="color:var(--muted)">${esc(t.reason||"")}</small>${ab(t.title||"")}</div>`).join("")}</div>`;
- h+=`<div class="card"><h2>#️⃣ হ্যাশট্যাগ</h2><div class="tags">${arr(seo.hashtags).map(t=>`<span>${esc(t)}</span>`).join("")}</div>${ab(arr(seo.hashtags).join(" "))}<h2 style="margin-top:14px">📰 ট্রেন্ডিং</h2>${arr(seo.trending).length?arr(seo.trending).map(t=>`<div class="f"><b>${esc(t.tag||"")}</b> <small style="color:var(--muted)">${esc(t.why||"")}</small></div>`).join("")+ab(arr(seo.trending).map(t=>t.tag).join(" ")):'<div class="empty">আনা যায়নি</div>'}<div style="color:var(--muted);font-size:12px;margin-top:6px">মোট ১৫টির বেশি হ্যাশট্যাগ দিলে ইউটিউব সবগুলো ইগনোর করে।</div></div>`;
- h+=`<div class="card"><h2>📝 ডিসক্রিপশন ও ট্যাগ</h2><div style="white-space:pre-wrap">${esc(seo.description||"")}</div>${ab(seo.description||"")}<div class="tags" style="margin-top:8px">${arr(seo.desc_tags).map(t=>`<span>${esc(t)}</span>`).join("")}</div>${ab(arr(seo.desc_tags).join(", "))}</div>`;
- if(chk)h+=`<div class="card"><h2>✅ চেকার রিপোর্ট: ${/pass/i.test(chk.verdict||"")?"পাস":"ফেল"} (${chk.score!=null?bn(chk.score):"-"}/১০০)</h2><b>সমস্যা:</b><ul>${L(chk.issues)||"<li>নেই</li>"}</ul><b>সমাধান:</b><ul>${L(chk.fixes)||"<li>নেই</li>"}</ul></div>`;
- if(pub){const y=pub.youtube||{},i=pub.instagram||{};
-  h+=`<div class="card"><h2>📤 YouTube প্যাকেজ</h2><b>টাইটেল:</b> ${esc(y.title||"")}${ab(y.title||"")}<br><b>ডিসক্রিপশন:</b><div style="white-space:pre-wrap">${esc(y.description||"")}</div>${ab(y.description||"")}<br><b>ট্যাগ:</b> ${esc(arr(y.tags).join(", "))}${ab(arr(y.tags).join(", "))}<br><a href="https://studio.youtube.com" target="_blank" rel="noopener" style="font-size:15px">▶️ YouTube Studio খুলুন</a></div>`;
-  h+=`<div class="card"><h2>📸 Instagram প্যাকেজ</h2><div style="white-space:pre-wrap">${esc(i.caption||"")}</div><div class="tags" style="margin-top:8px">${arr(i.hashtags).map(t=>`<span>${esc(t)}</span>`).join("")}</div>${ab((i.caption||"")+"\n\n"+arr(i.hashtags).join(" "))}<br><a href="https://www.instagram.com" target="_blank" rel="noopener" style="font-size:15px">📸 Instagram খুলুন</a></div>`;
- }
- $("aout").innerHTML=h;ytFill(pub,best);
-}
-
-/* ===== YouTube আপলোড ===== */
-const YK="ytr_yt_client";let ytToken=null,ytExp=0;
-const ys=t=>{$("ystatus").textContent=t};
-try{$("ytcid").value=localStorage.getItem(YK)||""}catch(e){}
-if(location.protocol!=="https:")$("ywarn").textContent="⚠️ এই পেজ https-এ হোস্ট করা নেই, তাই Google লগইন কাজ করবে না। আগে GitHub Pages-এ হোস্ট করুন।";
-$("ytsave").onclick=()=>{try{localStorage.setItem(YK,$("ytcid").value.trim());ys("✅ Client ID সেভ হয়েছে")}catch(e){ys("সেভ করা যায়নি")}};
-function ytFill(pub,best){
- const y=(pub&&pub.youtube)||{};
- if(y.title)$("ytitle").value=y.title;else if(best)$("ytitle").value=best;
- if(y.description)$("ydesc").value=y.description;
- if(arr(y.tags).length)$("ytags").value=arr(y.tags).join(", ");
-}
-$("yfill").onclick=()=>{
- if(!cur||!cur.seo){ys("আগে 🎬 রিসার্চ ট্যাবে SEO প্যাক বানান");return}
- const s=cur.seo,t=arr(s.titles)[s.best]||arr(s.titles)[0]||{};
- $("ytitle").value=t.title||cur.title||"";$("ydesc").value=(s.description||"")+"\n\n"+arr(s.hashtags).join(" ");$("ytags").value=arr(s.desc_tags).join(", ");ys("✅ ভরা হয়েছে");
-};
-function ytLogin(){return new Promise((res,rej)=>{
- let id="";try{id=$("ytcid").value.trim()||localStorage.getItem(YK)||""}catch(e){}
- if(!id)return rej(new Error("আগে Client ID বসিয়ে সেভ করুন"));
- if(!window.google||!google.accounts)return rej(new Error("Google লগইন লোড হয়নি। ইন্টারনেট ও https হোস্টিং দেখুন"));
- const c=google.accounts.oauth2.initTokenClient({client_id:id,scope:"https://www.googleapis.com/auth/youtube.upload",
-  callback:r=>{if(r.error)rej(new Error("লগইন সমস্যা: "+r.error));else{ytToken=r.access_token;ytExp=Date.now()+((r.expires_in||3600)-60)*1000;res(ytToken)}},
-  error_callback:e=>rej(new Error("লগইন বাতিল বা ব্লক ("+((e&&e.type)||"")+")"))});
- c.requestAccessToken();
-})}
-function put(url,f){return new Promise((res,rej)=>{
- const x=new XMLHttpRequest();x.open("PUT",url);x.setRequestHeader("Content-Type",f.type||"video/*");
- x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);$("ybar").value=p;ys("⬆️ আপলোড হচ্ছে "+bn(p)+"%… পেজ বন্ধ করবেন না")}};
- x.onload=()=>{if(x.status>=200&&x.status<300){try{res(JSON.parse(x.responseText))}catch(e){res({})}}else{let m="আপলোড ব্যর্থ ("+x.status+")";try{m=JSON.parse(x.responseText).error.message||m}catch(e){}rej(new Error(m))}};
- x.onerror=()=>rej(new Error("নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন"));x.send(f);
-})}
-async function ytUpload(){
- const f=$("yfile").files[0];if(!f){ys("আগে ভিডিও ফাইল বাছুন");return}
- const title=$("ytitle").value.replace(/[<>]/g,"").trim().slice(0,100);if(!title){ys("টাইটেল লিখুন");return}
- let tags=[],len=0;for(const t of $("ytags").value.split(",").map(s=>s.replace(/[<>]/g,"").trim()).filter(Boolean)){if(len+t.length+1>450)break;tags.push(t);len+=t.length+1}
- $("yup").disabled=true;$("ybar").value=0;
- try{
-  if(!ytToken||Date.now()>ytExp){ys("🔐 Google লগইন…");await ytLogin()}
-  ys("⏳ আপলোড শুরু হচ্ছে…");
-  const meta={snippet:{title,description:$("ydesc").value.replace(/[<>]/g,"").slice(0,4900),tags,categoryId:"22"},status:{privacyStatus:$("ypriv").value,selfDeclaredMadeForKids:false,containsSyntheticMedia:$("ysyn").checked}};
-  const init=await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",{method:"POST",headers:{Authorization:"Bearer "+ytToken,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Length":String(f.size),"X-Upload-Content-Type":f.type||"video/*"},body:JSON.stringify(meta)});
-  if(!init.ok){const j=await init.json().catch(()=>({}));throw new Error((j.error&&j.error.message)||"শুরু করা যায়নি ("+init.status+")")}
-  const loc=init.headers.get("Location");if(!loc)throw new Error("আপলোড লিংক পাওয়া যায়নি");
-  const v=await put(loc,f);const id=/^[\w-]+$/.test(v.id||"")?v.id:"";
-  $("ybar").value=100;
-  $("ystatus").innerHTML="✅ আপলোড হয়েছে! "+(id?`<a href="https://studio.youtube.com/video/${id}/edit" target="_blank" rel="noopener">▶️ Studio-তে দেখুন</a>`:"YouTube Studio-তে দেখুন");
- }catch(e){ys("⚠️ "+e.message)}
- finally{$("yup").disabled=false}
-}
-$("yup").onclick=ytUpload;
-$("arun").onclick=runTeam;
-function tab(t){$("v-agent").style.display=t==="agent"?"":"none";$("v-res").style.display=t==="res"?"":"none";$("t-agent").classList.toggle("on",t==="agent");$("t-res").classList.toggle("on",t==="res");try{localStorage.setItem("ytr_tab",t)}catch(e){}}
-$("t-agent").onclick=()=>tab("agent");$("t-res").onclick=()=>tab("res");
-renderAg();let _t="agent";try{_t=localStorage.getItem("ytr_tab")||"agent"}catch(e){}tab(_t);
+function tab(t){["res","hist","set"].forEach(k=>{$("v-"+k).style.display=k===t?"":"none"});["res","hist"].forEach(k=>$("t-"+k).classList.toggle("on",k===t));try{localStorage.setItem("ytr_tab",t==="set"?"res":t)}catch(e){}if(t==="hist")renderHist()}
+$("t-res").onclick=()=>tab("res");$("t-hist").onclick=()=>tab("hist");$("gear").onclick=()=>tab("set");
+$("newchat").onclick=()=>newChat();$("newchat2").onclick=()=>newChat();
+drawMem();let _t="res";try{_t=localStorage.getItem("ytr_tab")||"res"}catch(e){}if(!["res","hist"].includes(_t))_t="res";tab(_t);
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 $("go").onclick=research;$("wr").onclick=writeScript;$("topic").addEventListener("keydown",e=>{if(e.key==="Enter")research()});renderHist();
 </script></body></html>
